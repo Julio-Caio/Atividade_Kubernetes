@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-svc
+  namespace: application
+spec:
+  selector:
+    app: backend-app
+  ports:
+    - port: 5000
+      targetPort: 5000
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-app
+  namespace: application
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: backend-app
+      env: prod
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: backend-app
+        env: prod
+    spec:
+      containers:
+      - name: backend-app
+        image: juliocaiordos/projeto-k8s-backend
+        ports:
+          - containerPort: 5000
+        envFrom:
+          - secretRef:
+              name: manifest-secret
+          - configMapRef:
+              name: backend-configmap
