@@ -6,8 +6,10 @@ metadata:
 spec:
   selector:
     app: backend-app
+    env: prod
   ports:
-    - port: 5000
+    - protocol: TCP
+      port: 80
       targetPort: 5000
   type: ClusterIP
 ---

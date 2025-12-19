@@ -4,8 +4,8 @@ metadata:
   name: backend-configmap
   namespace: application
 data:
-      DB_HOST: "postgres.database.svc.cluster.local"
-      DB_PORT: "5432"
-      DB_NAME: messagesdb
-      API_HOST: "0.0.0.0"
-      API_PORT: "5000"
+  DB_HOST: "db.database.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "mensagensdb"
+  API_HOST: "0.0.0.0"
+  API_PORT: "5000"

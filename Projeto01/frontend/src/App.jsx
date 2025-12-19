@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react'
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+const API_URL = "/api" // Ajuste conforme a configuração do Ingress
 
 function App() {
   const [mensagens, setMensagens] = useState([])
   const [novaMensagem, setNovaMensagem] = useState("")
 
   const carregarMensagens = () => {
-    fetch(`${API_URL}/api/mensagens`)
+    fetch(`${API_URL}/mensagens`)
       .then(res => res.json())
       .then(setMensagens)
   }
 
   const enviarMensagem = () => {
-    fetch(`${API_URL}/api/mensagens`, {
+    fetch(`${API_URL}/mensagens`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ texto: novaMensagem })

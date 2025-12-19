@@ -9,6 +9,8 @@ Desafiar os alunos a realizar o deploy completo de uma aplicação fullstack (Re
 - Persistência de dados do banco;
 - Comunicação via IngressController NGINX.
 
+[Resultado](./projeto-k8s-deploy/README.md)
+
 ## 1.2 Tecnologias envolvidas
 Kubernetes (Kind)
 - **Frontend:**	Deployment + Service (ClusterIP)

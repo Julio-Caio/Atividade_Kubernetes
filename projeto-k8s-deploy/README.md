@@ -1,4 +1,5 @@
 **Nome**: Júlio Caio Rodrigues dos Santos
+**Matricula**: 20231380016
 
 <hr>
 
@@ -159,7 +160,8 @@ Assumida em dois níveis:
 ### Inicializar o cluster
 
 ```bash
-    kind create cluster --config projeto-k8s-deploy/kindconfig.yml
+    cd projeto-k8s-deploy/
+    kind create cluster --config kindconfig.yml
 ```
 
 ### Criar namespaces das aplicações e banco
@@ -174,6 +176,7 @@ Assumida em dois níveis:
 ```
 
 ```bash
+    kubectl apply -f database/pvc.yml
     kubectl apply -f database/secret.yml
 ```
 
@@ -188,6 +191,7 @@ Assumida em dois níveis:
 **Back**:
 
 ```bash
+    kubectl apply -f database/deployment.yml
     kubectl apply -f backend/deployment.yml
 ```
 
